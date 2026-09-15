@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 · Studio Hub</title>
+<meta name="description" content="Studio Hub(스튜디오 허브) 개인정보처리방침 / Privacy Policy">
+<link rel="canonical" href="https://gasibear.github.io/studio-hub/privacy/">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/icon.svg" alt="">Studio Hub</a>
+    <nav class="site">
+      <a href="../">홈</a>
+      <a href="./" aria-current="page">개인정보처리방침</a>
+      <a href="../terms/">서비스 약관</a>
+      <a href="#en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>개인정보처리방침</h1>
+  <p class="muted">시행일: 2026년 9월 15일</p>
+
+  <p>이 방침은 macOS 앱 Studio Hub(스튜디오 허브, 이하 "앱")가 사용자 정보를 어떻게 다루는지 설명합니다. 앱은 사진 스튜디오가 네이버 MYBOX와 구글 드라이브에 있는 촬영 결과물을 정리하고 공유하도록 돕습니다.</p>
+
+  <div class="note">
+    <p><strong>요약</strong> — 앱은 사용자의 Mac에서 구글·네이버 API와 직접 통신합니다. 개발자는 서버를 운영하지 않으며, 사용자의 파일·계정 정보·작업 기록을 받거나 보관하지 않습니다. 정보를 판매하거나 광고·AI 학습에 쓰지 않습니다.</p>
+  </div>
+
+  <h2>1. 앱이 접근하는 구글 사용자 데이터</h2>
+  <p>사용자가 앱에서 구글 드라이브 계정을 연결하고 구글 로그인 화면에서 허락하면, 앱은 <code>https://www.googleapis.com/auth/drive</code> 권한으로 다음 데이터에 접근합니다.</p>
+  <div class="table">
+    <table>
+      <tr><th>데이터</th><th>쓰는 곳</th></tr>
+      <tr><td>구글 계정 이메일 주소, 표시 이름</td><td>연결된 계정을 앱에 표시하고, 계정이 두 개일 때 구분합니다.</td></tr>
+      <tr><td>스튜디오 폴더와 하위 폴더의 파일·폴더 이름, 크기, 만든·수정한 날짜, 별표 여부, 마지막 수정자 이름</td><td>대시보드(작업 중 촬영, 보관 대상, 월간 리포트), 폴더 목록 표시</td></tr>
+      <tr><td>사진 파일의 가로·세로 크기(구글이 제공하는 이미지 정보)</td><td>파일 이름에 사진 크기를 붙이는 파일명 정리 기능. 사진 내용 자체는 분석하지 않습니다.</td></tr>
+      <tr><td>드라이브 저장 용량</td><td>대시보드의 용량 표시</td></tr>
+      <tr><td>휴지통에 있는 항목 목록</td><td>사용자가 선택한 항목을 휴지통에서 복원</td></tr>
+      <tr><td>파일·폴더의 공유 권한 목록</td><td>공유 링크 만들기와 권한(보기·댓글·편집) 설정 화면</td></tr>
+      <tr><td>앱이 드라이브에 저장한 설정 파일과 작업 로그</td><td>같은 스튜디오 직원끼리 폴더 템플릿·파일명 규칙·작업 기록 공유</td></tr>
+    </table>
+  </div>
+
+  <h3>앱이 드라이브에서 하는 작업</h3>
+  <p>앱은 사용자가 앱에서 직접 요청했을 때만 다음 작업을 합니다: 폴더 만들기, 파일·폴더 이름 바꾸기, 이동(보관 폴더로 옮기기), 별표 표시·해제, 휴지통에서 복원, Mac의 파일 올리기, 공유 링크 만들기와 권한 변경·삭제, 앱 설정 파일과 작업 로그 저장. 앱은 드라이브 파일을 영구 삭제하지 않습니다.</p>
+
+  <h3>전체 드라이브 권한이 필요한 이유</h3>
+  <p>스튜디오는 앱을 쓰기 전부터 웹 브라우저나 동기화 프로그램으로 촬영 폴더를 올려두고 있습니다. 앱이 만든 파일에만 접근하는 좁은 권한으로는 이런 기존 촬영 폴더를 보여주거나, 이름을 정리하거나, 공유 권한을 설정할 수 없어서 드라이브 권한을 요청합니다. 앱은 사용자가 지정한 스튜디오 폴더와 앱 기능에 필요한 범위에서만 데이터를 읽고 씁니다.</p>
+
+  <h2>2. 네이버 MYBOX 데이터</h2>
+  <p>네이버 MYBOX 계정을 연결하면 사용자가 발급한 MYBOX 개인 액세스 토큰으로 위와 같은 종류의 파일·폴더 정보에 접근하고 같은 작업을 합니다. 토큰과 데이터는 구글 데이터와 같은 방식으로 다룹니다.</p>
+
+  <h2>3. 정보가 저장되는 곳</h2>
+  <ul>
+    <li><strong>로그인 정보(토큰)</strong>: 구글 로그인 갱신 토큰과 MYBOX 토큰은 사용자 Mac의 macOS 키체인에만 저장합니다. 구글 접근 토큰은 앱이 실행 중일 때 메모리에만 둡니다.</li>
+    <li><strong>앱 설정</strong>: 직원 이름, 기기 이름, 기기 식별값, 연결된 계정 이름, 스튜디오 폴더 위치는 사용자 Mac의 앱 저장 공간에 저장합니다. 빠른 표시를 위해 폴더 목록 일부를 잠시 저장할 수 있습니다.</li>
+    <li><strong>스튜디오 공유 설정과 작업 로그</strong>: 사용자의 드라이브 안 <code>_스튜디오앱</code> 폴더에 저장합니다. 작업 로그에는 작업 시각, 직원 이름, 기기 이름, 작업 종류, 대상 폴더·파일 이름, 처리 개수가 들어갑니다. 이 파일은 해당 드라이브에 접근할 수 있는 사람이 볼 수 있습니다.</li>
+    <li><strong>올리는 파일</strong>: 사용자의 Mac에서 구글 드라이브나 MYBOX로 바로 전송되며, 개발자의 서버를 거치지 않습니다.</li>
+  </ul>
+  <p>개발자는 위 정보 중 어떤 것도 받거나 볼 수 없습니다.</p>
+
+  <h2>4. 제3자 제공과 공유</h2>
+  <ul>
+    <li>구글 사용자 데이터와 MYBOX 데이터를 판매하거나, 대여하거나, 광고에 쓰지 않습니다.</li>
+    <li>데이터를 제3자에게 보내지 않습니다. 앱은 구글·네이버 API와만 통신합니다.</li>
+    <li>사용자가 앱에서 공유 링크를 만들거나 특정 이메일 주소에 권한을 주면, 구글 드라이브의 공유 기능으로 해당 파일이 공유됩니다. 이는 사용자가 직접 선택한 동작입니다.</li>
+    <li>구글 사용자 데이터를 일반 AI·머신러닝 모델을 만들거나 학습하거나 개선하는 데 쓰지 않습니다.</li>
+    <li>사람이 구글 사용자 데이터를 읽지 않습니다. 사용자가 오류 해결을 위해 직접 자료를 보내준 경우나 법률상 필요한 경우는 예외입니다.</li>
+  </ul>
+
+  <h2>5. 구글 API 서비스 사용자 데이터 정책 준수</h2>
+  <p>Studio Hub가 구글 API로 받은 정보를 사용하고 다른 앱으로 전송하는 방식은 제한적 사용(Limited Use) 요구사항을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>를 따릅니다.</p>
+  <p lang="en" class="muted">Studio Hub's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2>6. 업데이트 확인</h2>
+  <p>앱은 새 버전이 있는지 확인하고 업데이트 파일을 받기 위해 GitHub(github.com)에 접속합니다. 이때 사용자의 개인 정보나 드라이브 데이터는 보내지 않지만, GitHub가 IP 주소 같은 일반 접속 기록을 남길 수 있으며 이는 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보 처리방침</a>을 따릅니다. 앱에는 광고나 사용 통계 수집 도구가 없습니다.</p>
+
+  <h2>7. 보관 기간과 삭제</h2>
+  <ul>
+    <li><strong>연결 해제</strong>: 앱의 설정 → 계정에서 계정을 지우면 구글에 토큰 폐기를 요청하고 키체인에서 토큰을 삭제합니다.</li>
+    <li><strong>구글에서 직접 해제</strong>: <a href="https://myaccount.google.com/permissions">Google 계정의 서드파티 앱 관리</a>에서 Studio Hub의 접근 권한을 언제든 없앨 수 있습니다.</li>
+    <li><strong>공유 설정·작업 로그 삭제</strong>: 드라이브에서 <code>_스튜디오앱</code> 폴더를 지우면 됩니다.</li>
+    <li><strong>앱 설정 삭제</strong>: 앱을 삭제하고, 키체인 접근 앱에서 <code>com.studiohub.desktop</code> 항목을 지우면 Mac에 남은 정보가 사라집니다.</li>
+  </ul>
+  <p>개발자는 정보를 보관하지 않으므로 따로 삭제를 요청할 필요가 없습니다.</p>
+
+  <h2>8. 보안</h2>
+  <p>토큰은 macOS 키체인에 저장하고, 모든 통신은 HTTPS로 암호화합니다. 구글 로그인은 PKCE를 쓰는 OAuth 2.0 방식이라 앱이 사용자의 구글 비밀번호를 보지 않습니다. 배포되는 앱은 Apple Developer ID로 서명하고 Apple 공증을 받습니다.</p>
+
+  <h2>9. 아동</h2>
+  <p>앱은 사진 스튜디오의 업무용 도구이며 만 14세 미만 아동을 대상으로 하지 않습니다.</p>
+
+  <h2>10. 방침 변경</h2>
+  <p>방침을 바꾸면 이 페이지에 게시하고 시행일을 고칩니다. 구글 사용자 데이터를 쓰는 방식이 크게 바뀌면 앱이나 이 페이지에서 미리 알립니다.</p>
+
+  <h2>11. 문의</h2>
+  <p>개인정보 관련 문의는 <a href="https://github.com/gasibear/studio-hub-releases/issues">GitHub Issues</a>에 남겨주세요.</p>
+
+  <hr>
+
+  <section id="en" lang="en">
+    <h1>Privacy Policy</h1>
+    <p class="muted">Effective date: September 15, 2026</p>
+
+    <p>This policy explains how the macOS app Studio Hub ("the app") handles user information. The app helps photo studios organize and share their shoots stored on NAVER MYBOX and Google Drive.</p>
+
+    <div class="note">
+      <p><strong>Summary</strong> — The app communicates with Google and NAVER APIs directly from the user's Mac. The developer runs no server and never receives or stores users' files, account information or work logs. Data is never sold or used for advertising or AI training.</p>
+    </div>
+
+    <h2>1. Google user data the app accesses</h2>
+    <p>When the user connects a Google Drive account and grants permission on Google's consent screen, the app uses the <code>https://www.googleapis.com/auth/drive</code> scope to access:</p>
+    <div class="table">
+      <table>
+        <tr><th>Data</th><th>Purpose</th></tr>
+        <tr><td>Google account email address and display name</td><td>Show which account is connected and tell two connected accounts apart.</td></tr>
+        <tr><td>Names, sizes, created/modified dates, starred state and last modifying user's name of files and folders in the studio folder</td><td>Dashboard (active shoots, archive candidates, monthly report) and folder browsing.</td></tr>
+        <tr><td>Image width and height (image metadata provided by Google)</td><td>Adding image size to file names during renaming. Photo content itself is never analyzed.</td></tr>
+        <tr><td>Storage quota</td><td>Storage usage on the dashboard.</td></tr>
+        <tr><td>Items in trash</td><td>Restoring items the user selects.</td></tr>
+        <tr><td>Sharing permissions of files and folders</td><td>Creating share links and setting viewer / commenter / editor access.</td></tr>
+        <tr><td>Settings file and work log the app saved in Drive</td><td>Sharing folder templates, renaming rules and work history among the studio's staff.</td></tr>
+      </table>
+    </div>
+
+    <h3>Actions the app performs in Drive</h3>
+    <p>Only when the user requests them in the app: create folders, rename files and folders, move items (to an archive folder), star/unstar, restore from trash, upload files from the Mac, create share links and change or remove permissions, and save the app's settings file and work log. The app never permanently deletes Drive files.</p>
+
+    <h3>Why the Drive scope is needed</h3>
+    <p>Studios already store shoot folders uploaded through the web or sync clients before they start using the app. A narrower scope limited to files created by the app cannot list, rename or share those existing folders, so the app requests the Drive scope. The app reads and writes data only within the studio folder the user selects and only as needed for its features.</p>
+
+    <h2>2. NAVER MYBOX data</h2>
+    <p>When a NAVER MYBOX account is connected, the app uses the personal access token issued by the user to access the same kinds of file and folder information and perform the same actions. The token and data are handled the same way as Google data.</p>
+
+    <h2>3. Where information is stored</h2>
+    <ul>
+      <li><strong>Sign-in tokens</strong>: The Google refresh token and the MYBOX token are stored only in the macOS Keychain on the user's Mac. Google access tokens are kept only in memory while the app is running.</li>
+      <li><strong>App settings</strong>: Staff name, device name, a device identifier, connected account labels and the studio folder location are stored in the app's local storage on the Mac. Some folder listings may be cached briefly for faster display.</li>
+      <li><strong>Shared studio settings and work log</strong>: Stored in a <code>_스튜디오앱</code> folder in the user's own Drive. Log entries contain the time, staff name, device name, action type, target folder/file name and item count. Anyone with access to that Drive can see these files.</li>
+      <li><strong>Uploaded files</strong>: Sent directly from the user's Mac to Google Drive or MYBOX, never through the developer's servers.</li>
+    </ul>
+    <p>The developer cannot receive or view any of this information.</p>
+
+    <h2>4. Sharing with third parties</h2>
+    <ul>
+      <li>Google user data and MYBOX data are not sold, rented or used for advertising.</li>
+      <li>Data is not sent to any third party. The app communicates only with Google and NAVER APIs.</li>
+      <li>When the user creates a share link or grants access to an email address in the app, the file is shared through Google Drive's sharing feature at the user's explicit direction.</li>
+      <li>Google user data is not used to develop, improve or train generalized AI or machine-learning models.</li>
+      <li>No human reads Google user data, except when the user sends material to the developer for support, or as required by law.</li>
+    </ul>
+
+    <h2>5. Google API Services User Data Policy</h2>
+    <p>Studio Hub's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+    <h2>6. Update checks</h2>
+    <p>The app connects to GitHub (github.com) to check for new versions and download updates. No personal or Drive data is sent, but GitHub may log standard connection information such as IP addresses under the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. The app contains no advertising or analytics SDKs.</p>
+
+    <h2>7. Retention and deletion</h2>
+    <ul>
+      <li><strong>Disconnect</strong>: Removing an account in Settings → Accounts asks Google to revoke the token and deletes it from the Keychain.</li>
+      <li><strong>Revoke from Google</strong>: Access can be removed at any time from <a href="https://myaccount.google.com/permissions">Google Account third-party connections</a>.</li>
+      <li><strong>Shared settings and logs</strong>: Delete the <code>_스튜디오앱</code> folder in Drive.</li>
+      <li><strong>Local settings</strong>: Delete the app and remove the <code>com.studiohub.desktop</code> items in Keychain Access.</li>
+    </ul>
+    <p>Because the developer keeps no data, no separate deletion request is needed.</p>
+
+    <h2>8. Security</h2>
+    <p>Tokens are stored in the macOS Keychain and all traffic is encrypted with HTTPS. Google sign-in uses OAuth 2.0 with PKCE, so the app never sees the user's Google password. Released builds are signed with an Apple Developer ID and notarized by Apple.</p>
+
+    <h2>9. Children</h2>
+    <p>The app is a business tool for photo studios and is not directed at children under 14.</p>
+
+    <h2>10. Changes</h2>
+    <p>Changes will be posted on this page with a new effective date. Material changes to how Google user data is used will be announced in the app or on this page in advance.</p>
+
+    <h2>11. Contact</h2>
+    <p>Privacy questions: <a href="https://github.com/gasibear/studio-hub-releases/issues">GitHub Issues</a>.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><a href="../">Studio Hub</a> · <a href="./">개인정보처리방침 Privacy Policy</a> · <a href="../terms/">서비스 약관 Terms of Service</a></p>
+  </div>
+</footer>
+</body>
+</html>
