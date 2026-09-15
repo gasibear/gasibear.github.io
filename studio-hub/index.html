@@ -46,14 +46,18 @@
     <div class="card"><h3>파일 올리기</h3><p>Mac의 사진을 촬영 폴더로 바로 올리고, 끊기면 이어서 올립니다.</p></div>
     <div class="card"><h3>공유 링크와 권한</h3><p>구글 드라이브 폴더의 링크 공유 범위와 보기·댓글·편집 권한을 앱에서 설정합니다.</p></div>
     <div class="card"><h3>직원별 작업 로그</h3><p>누가 언제 어떤 폴더를 만들고 정리했는지 기록합니다.</p></div>
+    <div class="card"><h3>파일 탐색기</h3><p>드라이브 전체를 Finder처럼 보고, 미리보기·다운로드·이동·복사·검색을 합니다.</p></div>
+    <div class="card"><h3>캘린더</h3><p>용도별 구글 캘린더를 여러 개 만들고 직원·작가를 초대해 일정을 함께 관리합니다.</p></div>
   </div>
 
   <h2>구글 사용자 데이터를 쓰는 방법</h2>
-  <p>구글 드라이브 계정을 연결하면 앱은 사용자가 구글 로그인 화면에서 허락한 권한(<code>https://www.googleapis.com/auth/drive</code>)으로 다음 일만 합니다.</p>
+  <p>구글 계정을 연결하면 앱은 사용자가 구글 로그인 화면에서 허락한 권한(드라이브 <code>https://www.googleapis.com/auth/drive</code>, 앱이 만든 캘린더 <code>https://www.googleapis.com/auth/calendar.app.created</code>, 캘린더 공유 설정 <code>https://www.googleapis.com/auth/calendar.acls</code>)으로 다음 일만 합니다.</p>
   <ul>
     <li>구글 계정 이메일 주소와 이름을 읽어, 앱에 어떤 계정이 연결됐는지 표시합니다.</li>
     <li>스튜디오 폴더에 있는 파일·폴더의 이름, 크기, 날짜, 사진 가로·세로 크기를 읽어 대시보드와 파일명 정리에 씁니다.</li>
-    <li>사용자가 앱에서 요청할 때 폴더 만들기, 이름 바꾸기, 이동, 별표, 휴지통에서 복원, 파일 올리기, 공유 권한 변경을 합니다.</li>
+    <li>사용자가 앱에서 요청할 때 폴더 만들기, 이름 바꾸기, 이동·복사, 별표, 휴지통으로 보내기·복원, 검색, 파일 올리기·받기, 공유 권한 변경을 합니다.</li>
+    <li>파일 탐색기에서 썸네일과 사진 미리보기를 보여주고, 다시 받지 않도록 이 Mac에 잠시 저장합니다.</li>
+    <li>스튜디오 허브에서 만든 캘린더와 일정을 보여주고, 사용자가 요청할 때 캘린더·일정을 만들고 고치거나 지우고 사람을 초대합니다. 사용자의 다른 캘린더 일정은 보지 않습니다.</li>
     <li>스튜디오 공유 설정과 작업 로그를 사용자의 드라이브 안 <code>_스튜디오앱</code> 폴더에 저장합니다.</li>
   </ul>
   <div class="note">
@@ -92,14 +96,18 @@
       <li>Upload photos from the Mac into a shoot folder, with resumable uploads.</li>
       <li>Create Google Drive share links and set link access and viewer / commenter / editor roles.</li>
       <li>Keep a per-staff work log of who created or renamed what, and when.</li>
+      <li>Browse the whole drive like Finder, with previews, downloads, move, copy, rename, search and trash.</li>
+      <li>Create several Google calendars, invite staff and photographers, and manage events together.</li>
     </ul>
 
     <h2>How Studio Hub uses Google user data</h2>
-    <p>When a Google Drive account is connected, the app uses the permission granted on Google's consent screen (<code>https://www.googleapis.com/auth/drive</code>) only to:</p>
+    <p>When a Google account is connected, the app uses the permissions granted on Google's consent screen (Drive <code>https://www.googleapis.com/auth/drive</code>, calendars created by the app <code>https://www.googleapis.com/auth/calendar.app.created</code>, calendar sharing <code>https://www.googleapis.com/auth/calendar.acls</code>) only to:</p>
     <ul>
       <li>Read the Google account's email address and display name to show which account is connected.</li>
       <li>Read names, sizes, dates and image dimensions of files and folders in the studio folder for the dashboard and file renaming.</li>
-      <li>When the user asks for it in the app: create folders, rename, move, star, restore from trash, upload files and change sharing permissions.</li>
+      <li>When the user asks for it in the app: create folders, rename, move, copy, star, move to trash and restore, search, upload and download files, and change sharing permissions.</li>
+      <li>Show thumbnails and photo previews in the file browser, cached on the Mac so they are not fetched again.</li>
+      <li>Show calendars created by Studio Hub and their events, and, when the user asks, create or edit calendars and events, delete events and invite people. Events on the user's other calendars are not read.</li>
       <li>Store the studio's shared settings and work log in a <code>_스튜디오앱</code> ("studio app") folder in the user's own Drive.</li>
     </ul>
     <div class="note">

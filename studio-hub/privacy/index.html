@@ -33,7 +33,7 @@
   </div>
 
   <h2>1. 앱이 접근하는 구글 사용자 데이터</h2>
-  <p>사용자가 앱에서 구글 드라이브 계정을 연결하고 구글 로그인 화면에서 허락하면, 앱은 <code>https://www.googleapis.com/auth/drive</code> 권한으로 다음 데이터에 접근합니다.</p>
+  <p>사용자가 앱에서 구글 계정을 연결하고 구글 로그인 화면에서 허락하면, 앱은 <code>https://www.googleapis.com/auth/drive</code>(드라이브), <code>https://www.googleapis.com/auth/calendar.app.created</code>(스튜디오 허브에서 만든 캘린더와 그 일정), <code>https://www.googleapis.com/auth/calendar.acls</code>(캘린더 공유 설정) 권한으로 다음 데이터에 접근합니다.</p>
   <div class="table">
     <table>
       <tr><th>데이터</th><th>쓰는 곳</th></tr>
@@ -44,11 +44,13 @@
       <tr><td>휴지통에 있는 항목 목록</td><td>사용자가 선택한 항목을 휴지통에서 복원</td></tr>
       <tr><td>파일·폴더의 공유 권한 목록</td><td>공유 링크 만들기와 권한(보기·댓글·편집) 설정 화면</td></tr>
       <tr><td>앱이 드라이브에 저장한 설정 파일과 작업 로그</td><td>같은 스튜디오 직원끼리 폴더 템플릿·파일명 규칙·작업 기록 공유</td></tr>
+      <tr><td>파일 썸네일(구글이 제공하는 미리보기 이미지)과 파일 내용</td><td>파일 탐색기의 미리보기, 사용자가 요청한 다운로드와 ‘Mac 앱으로 열기’</td></tr>
+      <tr><td>스튜디오 허브에서 만든 캘린더의 이름, 그 캘린더의 일정(제목·시간·장소·메모·만든 사람), 캘린더를 공유받은 사람의 이메일과 권한</td><td>캘린더 화면과 대시보드의 일정 표시, 사용자가 요청한 일정 추가·수정·삭제와 사람 초대·권한 변경·초대 취소. 사용자의 다른 캘린더 일정은 읽지 않습니다. 공유 설정 권한은 구글이 계정 단위로만 제공하지만, 앱은 자기가 만든 캘린더의 공유만 바꿉니다.</td></tr>
     </table>
   </div>
 
   <h3>앱이 드라이브에서 하는 작업</h3>
-  <p>앱은 사용자가 앱에서 직접 요청했을 때만 다음 작업을 합니다: 폴더 만들기, 파일·폴더 이름 바꾸기, 이동(보관 폴더로 옮기기), 별표 표시·해제, 휴지통에서 복원, Mac의 파일 올리기, 공유 링크 만들기와 권한 변경·삭제, 앱 설정 파일과 작업 로그 저장. 앱은 드라이브 파일을 영구 삭제하지 않습니다.</p>
+  <p>앱은 사용자가 앱에서 직접 요청했을 때만 다음 작업을 합니다: 폴더 만들기, 파일·폴더 이름 바꾸기, 이동·복사, 별표 표시·해제, 휴지통으로 보내기와 휴지통에서 복원, 이름으로 검색, Mac의 파일 올리기, 파일 받기(Mac에 저장), 공유 링크 만들기와 권한 변경·삭제, 앱 설정 파일과 작업 로그 저장, 캘린더 만들기·이름 바꾸기, 일정 추가·수정·삭제, 캘린더에 사람 초대·권한 변경·초대 취소. 앱은 드라이브 파일을 영구 삭제하지 않으며 휴지통 비우기 기능도 없습니다.</p>
 
   <h3>전체 드라이브 권한이 필요한 이유</h3>
   <p>스튜디오는 앱을 쓰기 전부터 웹 브라우저나 동기화 프로그램으로 촬영 폴더를 올려두고 있습니다. 앱이 만든 파일에만 접근하는 좁은 권한으로는 이런 기존 촬영 폴더를 보여주거나, 이름을 정리하거나, 공유 권한을 설정할 수 없어서 드라이브 권한을 요청합니다. 앱은 사용자가 지정한 스튜디오 폴더와 앱 기능에 필요한 범위에서만 데이터를 읽고 씁니다.</p>
@@ -62,6 +64,8 @@
     <li><strong>앱 설정</strong>: 직원 이름, 기기 이름, 기기 식별값, 연결된 계정 이름, 스튜디오 폴더 위치는 사용자 Mac의 앱 저장 공간에 저장합니다. 빠른 표시를 위해 폴더 목록 일부를 잠시 저장할 수 있습니다.</li>
     <li><strong>스튜디오 공유 설정과 작업 로그</strong>: 사용자의 드라이브 안 <code>_스튜디오앱</code> 폴더에 저장합니다. 작업 로그에는 작업 시각, 직원 이름, 기기 이름, 작업 종류, 대상 폴더·파일 이름, 처리 개수가 들어갑니다. 이 파일은 해당 드라이브에 접근할 수 있는 사람이 볼 수 있습니다.</li>
     <li><strong>올리는 파일</strong>: 사용자의 Mac에서 구글 드라이브나 MYBOX로 바로 전송되며, 개발자의 서버를 거치지 않습니다.</li>
+    <li><strong>받은 파일과 미리보기</strong>: 사용자가 받은 파일은 사용자가 고른 Mac 폴더(기본: 다운로드 폴더)에 저장됩니다. 미리보기로 받은 썸네일과 사진은 같은 파일을 다시 받지 않도록 이 Mac의 앱 캐시 폴더에 저장되며, 약 2GB를 넘으면 오래 보지 않은 것부터 자동으로 지워집니다.</li>
+    <li><strong>캘린더 목록</strong>: 스튜디오 허브에서 만든 캘린더의 ID·이름·표시 색은 드라이브의 <code>_스튜디오앱</code> 공유 설정에 저장됩니다. 일정 내용은 따로 저장하지 않고 화면에 보여줄 때 구글 캘린더에서 읽습니다.</li>
   </ul>
   <p>개발자는 위 정보 중 어떤 것도 받거나 볼 수 없습니다.</p>
 
@@ -86,6 +90,7 @@
     <li><strong>연결 해제</strong>: 앱의 설정 → 계정에서 계정을 지우면 구글에 토큰 폐기를 요청하고 키체인에서 토큰을 삭제합니다.</li>
     <li><strong>구글에서 직접 해제</strong>: <a href="https://myaccount.google.com/permissions">Google 계정의 서드파티 앱 관리</a>에서 Studio Hub의 접근 권한을 언제든 없앨 수 있습니다.</li>
     <li><strong>공유 설정·작업 로그 삭제</strong>: 드라이브에서 <code>_스튜디오앱</code> 폴더를 지우면 됩니다.</li>
+    <li><strong>미리보기 캐시 삭제</strong>: 앱의 설정 → 다운로드에서 ‘비우기’를 누르면 됩니다.</li>
     <li><strong>앱 설정 삭제</strong>: 앱을 삭제하고, 키체인 접근 앱에서 <code>com.studiohub.desktop</code> 항목을 지우면 Mac에 남은 정보가 사라집니다.</li>
   </ul>
   <p>개발자는 정보를 보관하지 않으므로 따로 삭제를 요청할 필요가 없습니다.</p>
@@ -115,7 +120,7 @@
     </div>
 
     <h2>1. Google user data the app accesses</h2>
-    <p>When the user connects a Google Drive account and grants permission on Google's consent screen, the app uses the <code>https://www.googleapis.com/auth/drive</code> scope to access:</p>
+    <p>When the user connects a Google account and grants permission on Google's consent screen, the app uses the <code>https://www.googleapis.com/auth/drive</code> (Drive), <code>https://www.googleapis.com/auth/calendar.app.created</code> (calendars created by Studio Hub and their events) and <code>https://www.googleapis.com/auth/calendar.acls</code> (calendar sharing) scopes to access:</p>
     <div class="table">
       <table>
         <tr><th>Data</th><th>Purpose</th></tr>
@@ -126,11 +131,13 @@
         <tr><td>Items in trash</td><td>Restoring items the user selects.</td></tr>
         <tr><td>Sharing permissions of files and folders</td><td>Creating share links and setting viewer / commenter / editor access.</td></tr>
         <tr><td>Settings file and work log the app saved in Drive</td><td>Sharing folder templates, renaming rules and work history among the studio's staff.</td></tr>
+        <tr><td>File thumbnails (preview images provided by Google) and file contents</td><td>Previews in the file browser, and downloads or "Open in Mac app" requested by the user.</td></tr>
+        <tr><td>Names of calendars created by Studio Hub, their events (title, time, location, notes, creator), and the email addresses and roles of people they are shared with</td><td>Showing events on the calendar screen and dashboard; adding, editing and deleting events and inviting people, changing their access or removing them when the user asks. The app does not read events on the user's other calendars. Google grants the sharing scope per account, but the app only changes sharing on calendars it created.</td></tr>
       </table>
     </div>
 
     <h3>Actions the app performs in Drive</h3>
-    <p>Only when the user requests them in the app: create folders, rename files and folders, move items (to an archive folder), star/unstar, restore from trash, upload files from the Mac, create share links and change or remove permissions, and save the app's settings file and work log. The app never permanently deletes Drive files.</p>
+    <p>Only when the user requests them in the app: create folders, rename files and folders, move and copy items, star/unstar, move items to trash and restore them, search by name, upload files from the Mac, download files to the Mac, create share links and change or remove permissions, save the app's settings file and work log, create and rename calendars, add, edit and delete events, and invite people to calendars, change their access or remove them. The app never permanently deletes Drive files and has no "empty trash" function.</p>
 
     <h3>Why the Drive scope is needed</h3>
     <p>Studios already store shoot folders uploaded through the web or sync clients before they start using the app. A narrower scope limited to files created by the app cannot list, rename or share those existing folders, so the app requests the Drive scope. The app reads and writes data only within the studio folder the user selects and only as needed for its features.</p>
@@ -144,6 +151,8 @@
       <li><strong>App settings</strong>: Staff name, device name, a device identifier, connected account labels and the studio folder location are stored in the app's local storage on the Mac. Some folder listings may be cached briefly for faster display.</li>
       <li><strong>Shared studio settings and work log</strong>: Stored in a <code>_스튜디오앱</code> folder in the user's own Drive. Log entries contain the time, staff name, device name, action type, target folder/file name and item count. Anyone with access to that Drive can see these files.</li>
       <li><strong>Uploaded files</strong>: Sent directly from the user's Mac to Google Drive or MYBOX, never through the developer's servers.</li>
+      <li><strong>Downloads and previews</strong>: Downloaded files are saved to a Mac folder the user chooses (Downloads by default). Thumbnails and photos fetched for previews are cached in the app's cache folder on the Mac so they are not fetched again; once the cache exceeds about 2 GB, the least recently viewed items are removed automatically.</li>
+      <li><strong>Calendar list</strong>: The IDs, names and display colors of calendars created by Studio Hub are saved in the shared settings in the <code>_스튜디오앱</code> folder in Drive. Event contents are not stored; they are read from Google Calendar when shown.</li>
     </ul>
     <p>The developer cannot receive or view any of this information.</p>
 
@@ -167,6 +176,7 @@
       <li><strong>Disconnect</strong>: Removing an account in Settings → Accounts asks Google to revoke the token and deletes it from the Keychain.</li>
       <li><strong>Revoke from Google</strong>: Access can be removed at any time from <a href="https://myaccount.google.com/permissions">Google Account third-party connections</a>.</li>
       <li><strong>Shared settings and logs</strong>: Delete the <code>_스튜디오앱</code> folder in Drive.</li>
+      <li><strong>Preview cache</strong>: Click "Clear" in the app's Settings → Downloads.</li>
       <li><strong>Local settings</strong>: Delete the app and remove the <code>com.studiohub.desktop</code> items in Keychain Access.</li>
     </ul>
     <p>Because the developer keeps no data, no separate deletion request is needed.</p>
