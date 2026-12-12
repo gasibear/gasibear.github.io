@@ -89,7 +89,7 @@ const SB_URL='https://iiuxckxxkaobleghhehq.supabase.co',SB_KEY='eyJhbGciOiJIUzI1
 const app=document.getElementById('app'),sheet=document.getElementById('sheet'),connEl=document.getElementById('conn');
 const ST=['프리플랍','플랍','턴','리버'],SITE=location.origin+location.pathname;
 let sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}})}catch(e){}
-let role=null,code='',me=-1,S=null,H=[],lastSeq=0,ch=null,conn='',draft=null,arm=false,pending=null,rt=0,lastSeen=0,joinAt=0,homeMsg='',wl=null,joinCode='';
+let role=null,code='',me=-1,S=null,H=[],lastSeq=0,ch=null,conn='',draft=null,arm=false,pending=null,rt=0,lastSeen=0,joinAt=0,homeMsg='',wl=null,joinCode='',pickSeat=-1,nk=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('ko-KR');
 const num=(v,d)=>{const x=parseInt(String(v).replace(/\D/g,''),10);return x>0?x:d};
@@ -188,6 +188,11 @@ function connect(){
   ch.on('broadcast',{event:'state'},({payload})=>{if(role==='guest')gotState(payload)});
   ch.on('broadcast',{event:'hello'},()=>{if(isHost())push()});
   ch.on('broadcast',{event:'act'},({payload})=>{if(isHost())remoteAct(payload)});
+  ch.on('broadcast',{event:'rename'},({payload:m})=>{
+    if(!isHost()||!S||!m)return;
+    const i=m.seat,nm=String(m.name||'').trim().slice(0,10);
+    if(Number.isInteger(i)&&i>=0&&i<N()&&nm){S.players[i].n=nm;commit()}else push();
+  });
   ch.subscribe(st=>{conn=st;showConn();if(st==='SUBSCRIBED'){if(isHost())push();else hello()}});
 }
 function send(ev,payload){if(ch&&conn==='SUBSCRIBED')ch.send({type:'broadcast',event:ev,payload}).catch(()=>{})}
@@ -316,7 +321,7 @@ function renderSetup(){
   if(!draft)draft={names:Array.from({length:7},(_,i)=>`플레이어 ${i+1}`),start:1000,sb:10,bb:20,me:0};
   const d=draft;if(d.me>=d.names.length)d.me=0;
   app.innerHTML=`<section><h2 style="font-size:32px">방 만들기</h2>
-  <h3>참가자 <span class="mute sm">${d.names.length}명 · 앉은 순서대로 · 내 자리에 '나' 표시</span></h3>
+  <h3>참가자 <span class="mute sm">${d.names.length}명 · 앉은 순서대로 · 내 자리에 '나' 표시</span></h3><p class="mute sm">이름은 비워 둬도 돼요. 친구들이 들어올 때 자기 닉네임을 직접 정해요.</p>
   ${d.names.map((n,i)=>`<div class="nr"><span class="seat num">${i+1}</span><input data-n="${i}" value="${esc(n)}" maxlength="10" aria-label="${i+1}번 자리 이름"><button class="mebtn${d.me===i?' on':''}" data-me="${i}" aria-pressed="${d.me===i}">나</button><button class="x" data-del="${i}" aria-label="${i+1}번 삭제"${d.names.length<=2?' disabled':''}>×</button></div>`).join('')}
   <button id="add"${d.names.length>=10?' disabled':''}>+ 참가자 추가</button>
   <div class="g3"><label>시작 칩<input id="cs" inputmode="numeric" value="${esc(d.start)}"></label><label>스몰 블라인드<input id="csb" inputmode="numeric" value="${esc(d.sb)}"></label><label>빅 블라인드<input id="cbb" inputmode="numeric" value="${esc(d.bb)}"></label></div>
@@ -330,8 +335,15 @@ function renderGuestWait(){
   <button class="full" id="leave">다른 코드 입력하기</button>`;
 }
 function renderSeat(){
-  app.innerHTML=`<div class="pot">${codeLine()}<h2>내 이름은?</h2><p class="mute sm">한 번만 고르면 돼요. 나중에 메뉴에서 바꿀 수 있어요.</p></div>
-  <div class="pick">${P().map((p,i)=>`<button class="pk" data-seat="${i}">${esc(p.n)}</button>`).join('')}</div>`;
+  if(pickSeat>=0&&pickSeat<N()){
+    const cur=P()[pickSeat].n,def=/^플레이어 \d+$/.test(cur)?'':cur;
+    app.innerHTML=`<div class="pot">${codeLine()}<h2>닉네임 정하기</h2><p class="mute sm">${pickSeat+1}번 자리 · 모든 폰에 이 이름으로 보여요.</p></div>
+    <input id="nk" maxlength="10" value="${esc(nk!=null?nk:def)}" placeholder="닉네임 (최대 10자)" aria-label="닉네임">
+    <button class="raise wide" id="nick">이 닉네임으로 시작</button><button class="full" id="reback">자리 다시 고르기</button>`;
+    const el=document.getElementById('nk');el.focus();el.setSelectionRange(el.value.length,el.value.length);return;
+  }
+  app.innerHTML=`<div class="pot">${codeLine()}<h2>내 자리는?</h2><p class="mute sm">앉은 자리를 고르고 닉네임을 정해요. 나중에 메뉴에서 바꿀 수 있어요.</p></div>
+  <div class="pick">${P().map((p,i)=>`<button class="pk" data-seat="${i}">${i+1}. ${esc(p.n)}</button>`).join('')}</div>`;
 }
 function render(){
   document.getElementById('undo').hidden=!(isHost()&&S);
@@ -351,12 +363,13 @@ function openMenu(){
     body=`<h3>친구 초대</h3><div class="bigcode num">${esc(code)}</div><p class="mute sm" style="text-align:center">친구들은 아래 주소를 열고 방 코드를 넣으면 돼요.<br>${esc(SITE)}</p>
     <button class="call full" id="copy">초대 메시지 복사</button>
     ${table}
+    <h3>닉네임 <span class="mute sm">친구들이 직접 바꿀 수도 있어요</span></h3>${P().map((p,i)=>`<div class="nr" style="grid-template-columns:30px 1fr"><span class="seat num">${i+1}</span><input data-rn="${i}" maxlength="10" value="${esc(p.n)}" aria-label="${i+1}번 닉네임"></div>`).join('')}<button class="full" id="savenm">닉네임 저장</button>
     <h3>리바이 <span class="mute sm">시작 칩만큼 추가</span></h3>${btw?`<div class="rb">${P().map((p,i)=>`<button data-rb="${i}">${esc(p.n)} +${fmt(S.cfg.start)}</button>`).join('')}</div>`:'<p class="mute sm">판이 끝난 뒤에 할 수 있어요.</p>'}
     <h3>블라인드 바꾸기</h3><div class="g2"><label>스몰<input id="msb" inputmode="numeric" value="${S.cfg.sb}"></label><label>빅<input id="mbb" inputmode="numeric" value="${S.cfg.bb}"></label></div>
     <button class="full" id="setbl">다음 판부터 적용</button>
     <h3>게임 끝내기</h3><button id="reset" class="fold full">${arm?'정말 끝낼까요? 한 번 더 누르면 방이 닫혀요':'게임 끝내고 방 닫기'}</button>`;
   }else{
-    body=`${table}<h3>내 자리</h3><button class="full" id="reseat">다른 이름으로 바꾸기</button><button class="fold full" id="leave2">방 나가기</button>`;
+    body=`${table}<h3>내 정보</h3><button class="full" id="renick">닉네임 바꾸기</button><button class="full" id="reseat">다른 자리로 바꾸기</button><button class="fold full" id="leave2">방 나가기</button>`;
   }
   sheet.innerHTML=`<div class="box"><div class="bh"><h2>메뉴</h2><button id="close">닫기</button></div>${body}</div>`;
   sheet.hidden=false;
@@ -368,7 +381,7 @@ app.addEventListener('click',e=>{
   keepAwake();
   if(b.dataset.a)return doAct(b.dataset.a);
   if(b.dataset.s)return adjust(b.dataset.s);
-  if(b.dataset.seat!=null){me=+b.dataset.seat;save();return render()}
+  if(b.dataset.seat!=null){pickSeat=+b.dataset.seat;nk=null;return render()}
   if(b.dataset.p!=null){const i=+b.dataset.p;S.sel=S.sel.includes(i)?S.sel.filter(x=>x!==i):[...S.sel,i];return render()}
   if(b.dataset.me!=null){draft.me=+b.dataset.me;return render()}
   if(b.dataset.del!=null){const k=+b.dataset.del;draft.names.splice(k,1);if(draft.me>=k&&draft.me>0)draft.me--;return render()}
@@ -383,6 +396,11 @@ app.addEventListener('click',e=>{
       try{const g=JSON.parse(localStorage.getItem('pk.guest')||'null');me=g&&g.code===c?g.me:-1}catch(e){me=-1}
       joinAt=Date.now();save();connect();return render()}
     case 'leave':clearRole();return render();
+    case 'reback':pickSeat=-1;return render();
+    case 'nick':{const nm=(document.getElementById('nk').value||'').trim().slice(0,10);
+      me=pickSeat;pickSeat=-1;nk=null;save();
+      if(nm&&nm!==P()[me].n){P()[me].n=nm;send('rename',{seat:me,name:nm})}
+      return render()}
     case 'go':{
       const d=draft,start=num(d.start,1000),sb=num(d.sb,10),bb=Math.max(num(d.bb,20),sb);
       code=String(Math.floor(1000+Math.random()*9000));me=d.me;
@@ -394,6 +412,7 @@ app.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='amt'){rlab();return}
   if(t.id==='jc'){joinCode=t.value;return}
+  if(t.id==='nk'){nk=t.value;return}
   if(!draft)return;
   if(t.dataset.n!=null)draft.names[+t.dataset.n]=t.value;
   else if(t.id==='cs')draft.start=t.value;else if(t.id==='csb')draft.sb=t.value;else if(t.id==='cbb')draft.bb=t.value;
@@ -410,7 +429,9 @@ sheet.addEventListener('click',async e=>{
     case 'reset':if(!arm){arm=true;openMenu();return}
       S.closed=true;S.seq=++lastSeq;push();arm=false;sheet.hidden=true;
       setTimeout(()=>{clearRole();draft=null;render()},600);return;
-    case 'reseat':me=-1;save();sheet.hidden=true;return render();
+    case 'reseat':me=-1;pickSeat=-1;save();sheet.hidden=true;return render();
+    case 'renick':pickSeat=me;nk=null;me=-1;sheet.hidden=true;return render();
+    case 'savenm':{snap();sheet.querySelectorAll('[data-rn]').forEach(el=>{const v=el.value.trim().slice(0,10);if(v)P()[+el.dataset.rn].n=v});commit();openMenu();document.getElementById('savenm').textContent='저장했어요';return}
     case 'leave2':sheet.hidden=true;clearRole();return render();
   }
 });
