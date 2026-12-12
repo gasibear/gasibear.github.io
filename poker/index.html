@@ -119,10 +119,11 @@ function startHand(){
   P().forEach(p=>{p.in=p.stack>0;p.bet=0;p.tot=0;p.fold=false;p.allin=false;p.acted=false});
   const ins=P().filter(p=>p.in);S.result=[];S.pots=[];S.sel=[];
   if(ins.length<2){S.phase='over';S.msg='칩이 남은 사람이 2명 이상이어야 해요. 메뉴에서 리바이해 주세요.';return}
-  S.dealer=nx(S.dealer,p=>p.in);
-  const sb=ins.length===2?S.dealer:nx(S.dealer,p=>p.in),bb=nx(sb,p=>p.in);
+  let sun=S.sun;if(sun==null||sun<0||sun>=N()||!P()[sun].in)sun=nx(sun==null?-1:sun,p=>p.in);S.sun=sun;
+  const pv=i=>{const n=N();for(let k=1;k<=n;k++){const j=((i-k)%n+n)%n;if(P()[j].in)return j}return -1};
+  const bb=pv(sun),sb=pv(bb);
   S.street=0;S.hand++;S.phase='bet';S.msg='';S.minR=unit();
-  if(!blindsOn()){S.sbI=-1;S.bbI=-1;S.cur=0;S.turn=nx(S.dealer,needs);return}
+  if(!blindsOn()){S.sbI=-1;S.bbI=-1;S.cur=0;S.turn=sun;return}
   S.sbI=sb;S.bbI=bb;pay(P()[sb],S.cfg.sb);pay(P()[bb],S.cfg.bb);
   S.cur=Math.max(P()[sb].bet,P()[bb].bet);
   if(roundDone()){endRound();return}
@@ -136,14 +137,14 @@ function roundDone(){
 }
 function after(i){
   const L=P().filter(p=>p.in&&!p.fold);
-  if(L.length===1){const pot=potSum();L[0].stack+=pot;S.result=[{n:L[0].n,a:pot}];finish();return}
+  if(L.length===1){const pot=potSum();L[0].stack+=pot;S.sun=P().indexOf(L[0]);S.result=[{n:L[0].n,a:pot}];finish();return}
   if(roundDone()){endRound();return}
   S.turn=nx(i,needs);
 }
 function endRound(){
   P().forEach(p=>{p.bet=0;p.acted=false});S.cur=0;S.minR=unit();
   if(P().filter(canAct).length<=1||S.street>=3){showdown();return}
-  S.street++;S.turn=nx(S.dealer,canAct);
+  S.street++;S.turn=canAct(P()[S.sun])?S.sun:nx(S.sun,canAct);
 }
 function showdown(){
   const ps=P(),L=ps.filter(p=>p.in&&!p.fold);
@@ -162,12 +163,12 @@ function showdown(){
   autoSingle();
 }
 function autoSingle(){
-  while(S.potI<S.pots.length&&S.pots[S.potI].el.length===1){give(S.pots[S.potI],S.pots[S.potI].el);S.potI++}
+  while(S.potI<S.pots.length&&S.pots[S.potI].el.length===1){if(S.potI===0)S.sun=S.pots[0].el[0];give(S.pots[S.potI],S.pots[S.potI].el);S.potI++}
   if(S.potI>=S.pots.length)finish();
 }
 function give(pt,w){
   const n=N(),share=Math.floor(pt.amt/w.length);let rem=pt.amt-share*w.length;
-  [...w].sort((a,b)=>((a-S.dealer-1+n)%n)-((b-S.dealer-1+n)%n)).forEach(i=>{
+  [...w].sort((a,b)=>((a-S.sun+n)%n)-((b-S.sun+n)%n)).forEach(i=>{
     const a=share+(rem>0?1:0);if(rem>0)rem--;P()[i].stack+=a;
     const r=S.result.find(x=>x.n===P()[i].n);if(r)r.a+=a;else S.result.push({n:P()[i].n,a});
   });
@@ -260,7 +261,7 @@ function plist(){
   return P().map((p,i)=>{
     const t=[];
     if(i===me)t.push('<b class="bd g">나</b>');
-    if(i===S.dealer)t.push('<b class="bd">D</b>');
+    if(i===S.sun)t.push('<b class="bd r">선</b>');
     if(bet&&S.street===0){if(i===S.sbI)t.push('<b class="bd r">SB</b>');if(i===S.bbI)t.push('<b class="bd r">BB</b>')}
     let st='',off=false;
     if(!bet){if(p.stack===0){st='칩 없음';off=true}}
@@ -330,8 +331,8 @@ function renderSetup(){
   ${d.names.map((n,i)=>`<div class="nr"><span class="seat num">${i+1}</span><input data-n="${i}" value="${esc(n)}" maxlength="10" aria-label="${i+1}번 자리 이름"><button class="mebtn${d.me===i?' on':''}" data-me="${i}" aria-pressed="${d.me===i}">나</button><button class="x" data-del="${i}" aria-label="${i+1}번 삭제"${d.names.length<=2?' disabled':''}>×</button></div>`).join('')}
   <button id="add"${d.names.length>=10?' disabled':''}>+ 참가자 추가</button>
   <h3>블라인드</h3><div class="row" style="margin-top:0"><button class="mebtn${d.blinds?' on':''}" data-bl="1" aria-pressed="${d.blinds}">SB·BB 있음</button><button class="mebtn${d.blinds?'':' on'}" data-bl="0" aria-pressed="${!d.blinds}">SB·BB 없음</button></div>
-  ${d.blinds?`<div class="g3"><label>시작 칩<input id="cs" inputmode="numeric" value="${esc(d.start)}"></label><label>스몰 블라인드<input id="csb" inputmode="numeric" value="${esc(d.sb)}"></label><label>빅 블라인드<input id="cbb" inputmode="numeric" value="${esc(d.bb)}"></label></div>`:`<div class="g2"><label>시작 칩<input id="cs" inputmode="numeric" value="${esc(d.start)}"></label><label>최소 베팅<input id="cun" inputmode="numeric" value="${esc(d.unit)}"></label></div><p class="mute sm">강제로 내는 칩 없이 딜러 다음 사람부터 체크나 베팅으로 시작해요.</p>`}
-  <p class="mute sm">첫 판 딜러는 1번 자리예요. 판마다 딜러가 한 칸씩 넘어가요.</p>
+  ${d.blinds?`<div class="g3"><label>시작 칩<input id="cs" inputmode="numeric" value="${esc(d.start)}"></label><label>스몰 블라인드<input id="csb" inputmode="numeric" value="${esc(d.sb)}"></label><label>빅 블라인드<input id="cbb" inputmode="numeric" value="${esc(d.bb)}"></label></div>`:`<div class="g2"><label>시작 칩<input id="cs" inputmode="numeric" value="${esc(d.start)}"></label><label>최소 베팅<input id="cun" inputmode="numeric" value="${esc(d.unit)}"></label></div><p class="mute sm">강제로 내는 칩 없이 선부터 체크나 베팅으로 시작해요.</p>`}
+  <p class="mute sm">첫 판 선은 1번 자리예요. 다음 판부터는 이긴 사람이 선이 되고, 모든 베팅을 선부터 시작해요. 블라인드는 선 바로 앞 두 사람이 내요.</p>
   <button class="raise wide" id="go">방 열기</button><button class="full" id="back">돌아가기</button></section>`;
 }
 function renderGuestWait(){
@@ -396,7 +397,7 @@ app.addEventListener('click',e=>{
   if(b.dataset.del!=null){const k=+b.dataset.del;draft.names.splice(k,1);if(draft.me>=k&&draft.me>0)draft.me--;return render()}
   switch(b.id){
     case 'add':draft.names.push(`플레이어 ${draft.names.length+1}`);render();{const ins=app.querySelectorAll('[data-n]');ins[ins.length-1].focus()}return;
-    case 'conf':snap();give(S.pots[S.potI],S.sel);S.potI++;S.sel=[];autoSingle();return commit();
+    case 'conf':{snap();const n=N(),s0=S.sun;if(S.potI===0)S.sun=[...S.sel].sort((a,b)=>((a-s0+n)%n)-((b-s0+n)%n))[0];give(S.pots[S.potI],S.sel);S.potI++;S.sel=[];autoSingle();return commit()}
     case 'next':snap();startHand();window.scrollTo(0,0);return commit();
     case 'host':role='host';homeMsg='';return render();
     case 'back':role=null;return render();
@@ -413,7 +414,7 @@ app.addEventListener('click',e=>{
     case 'go':{
       const d=draft,start=num(d.start,1000),sb=num(d.sb,10),bb=Math.max(num(d.bb,20),sb),un=num(d.unit,10);
       code=String(Math.floor(1000+Math.random()*9000));me=d.me;
-      S={gid:Math.random().toString(36).slice(2),seq:0,cfg:{start,sb,bb,blinds:!!d.blinds,unit:un},players:d.names.map((n,i)=>({n:n.trim()||`플레이어 ${i+1}`,stack:start,buy:start,bet:0,tot:0,in:false,fold:false,allin:false,acted:false})),dealer:-1,street:0,cur:0,minR:d.blinds?bb:un,turn:-1,hand:0,phase:'bet',pots:[],potI:0,sel:[],result:[]};
+      S={gid:Math.random().toString(36).slice(2),seq:0,cfg:{start,sb,bb,blinds:!!d.blinds,unit:un},players:d.names.map((n,i)=>({n:n.trim()||`플레이어 ${i+1}`,stack:start,buy:start,bet:0,tot:0,in:false,fold:false,allin:false,acted:false})),sun:-1,street:0,cur:0,minR:d.blinds?bb:un,turn:-1,hand:0,phase:'bet',pots:[],potI:0,sel:[],result:[]};
       H=[];lastSeq=0;startHand();connect();commit();openMenu();return}
   }
 });
